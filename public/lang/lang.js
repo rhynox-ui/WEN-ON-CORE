@@ -3,8 +3,8 @@
 // Text inside translate="no" is left alone.
 (() => {
   const LANGS = {
-    en: ["English", "EN"], zh: ["简体中文", "简体"], "zh-TW": ["繁體中文", "繁體"], ja: ["日本語", "日本語"], ko: ["한국어", "한국어"], vi: ["Tiếng Việt", "VI"],
-    id: ["Bahasa Indonesia", "ID"], th: ["ไทย", "ไทย"], hi: ["हिन्दी", "हिन्दी"], ms: ["Bahasa Melayu", "MS"], fil: ["Filipino", "FIL"], bn: ["বাংলা", "বাংলা"],
+    en: ["English", "EN", ""], zh: ["简体中文", "简体", "Chinese, Simplified"], "zh-TW": ["繁體中文", "繁體", "Chinese, Traditional"], ja: ["日本語", "日本語", "Japanese"], ko: ["한국어", "한국어", "Korean"], vi: ["Tiếng Việt", "VI", "Vietnamese"],
+    id: ["Bahasa Indonesia", "ID", "Indonesian"], th: ["ไทย", "ไทย", "Thai"], hi: ["हिन्दी", "हिन्दी", "Hindi"], ms: ["Bahasa Melayu", "MS", "Malay"], fil: ["Filipino", "FIL", ""], bn: ["বাংলা", "বাংলা", "Bengali"],
   };
   const BY_COUNTRY = {CN: "zh", TW: "zh-TW", HK: "zh-TW", MO: "zh-TW", JP: "ja", KR: "ko", VN: "vi", ID: "id", TH: "th", IN: "hi", MY: "ms", BN: "ms", PH: "fil", BD: "bn"};
   const SAVED = "wen:lang", COUNTRY = "wen:country", ATTRS = ["alt", "aria-label"], root = document.documentElement;
@@ -56,8 +56,8 @@
   function open(from) {
     const box = document.createElement("dialog");
     box.className = "langs"; box.setAttribute("aria-label", "Language");
-    box.innerHTML = `<b>🌐 Language · 语言</b>${Object.keys(LANGS).map((c) => `<button type="button" data-code="${c}" lang="${c}" aria-pressed="${c === lang}">${LANGS[c][0]}</button>`).join("")}`;
-    box.onclick = (e) => { const c = e.target.dataset.code; if (c) { write(SAVED, c); use(c); } if (c || e.target === box) box.close(); };
+    box.innerHTML = `<div><h3>Language</h3><button type="button" class="shut" aria-label="Close">✕</button><ul>${Object.entries(LANGS).map(([c, [own, , en]]) => `<li><button type="button" data-code="${c}" aria-pressed="${c === lang}"><span lang="${c}">${own}</span><small>${en}</small></button></li>`).join("")}</ul></div>`;
+    box.onclick = (e) => { const c = e.target.closest("[data-code]")?.dataset.code; if (c) { write(SAVED, c); use(c); } if (c || e.target === box || e.target.closest(".shut")) box.close(); };
     box.onclose = () => { box.remove(); from.focus(); };
     document.body.append(box); box.showModal(); box.querySelector("[aria-pressed=true]").focus();
   }
