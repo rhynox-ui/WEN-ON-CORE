@@ -18,4 +18,4 @@ The site lives at https://wencore.online. Add the domain to the same Cloudflare 
 
 ## Art
 
-The cat art was supplied by the WEN team. The stickers in `public/stickers` are cut from it. The fonts are Montserrat and Instrument Sans (SIL Open Font License, copies in `public/fonts`).
+The cat art was supplied by the WEN team. The gallery pictures in `public/gallery` are cut from it. The fonts are Montserrat and Instrument Sans (SIL Open Font License, copies in `public/fonts`).
