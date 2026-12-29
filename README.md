@@ -19,3 +19,5 @@ The site lives at https://wencore.online. Add the domain to the same Cloudflare 
 ## Art
 
 The cat art was supplied by the WEN team. The gallery pictures in `public/gallery` are cut from it. The fonts are Montserrat and Instrument Sans (SIL Open Font License, copies in `public/fonts`).
+
+Languages: `public/lang/<code>.json` (12 with English). After changing any English text, change it in every file and run `node --test test/lang.test.mjs`.

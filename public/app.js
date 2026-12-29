@@ -8,8 +8,8 @@ if (/^0x[0-9a-fA-F]{40}$/.test(ca)) {
   $("#ca code").textContent = ca; $("#ca").hidden = false; $("#no-ca").hidden = true;
   $("#ca button").onclick = async (e) => {
     const b = e.currentTarget;
-    try { await navigator.clipboard.writeText(ca); b.textContent = "Copied"; } catch { getSelection().selectAllChildren($("#ca code")); b.textContent = "Press and hold to copy"; }
-    setTimeout(() => { b.textContent = "Copy"; }, 2500);
+    try { await navigator.clipboard.writeText(ca); b.firstChild.data = say("Copied"); } catch { getSelection().selectAllChildren($("#ca code")); b.firstChild.data = say("Press and hold to copy"); }
+    setTimeout(() => { b.firstChild.data = say("Copy"); }, 2500);
   };
 }
 
