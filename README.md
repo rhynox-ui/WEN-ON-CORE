@@ -14,7 +14,7 @@ Everything is in `public/links.js`: contract address, buy link, chart, X and Tel
 
 On Cloudflare: Workers & Pages, Create, import this repository. Leave the build command empty and use `npx wrangler deploy` to deploy. `wrangler.jsonc` does the rest.
 
-When the site has its own domain, change `og:image` in `public/index.html` to the full address (`https://your-domain/share.jpg`), so X and Telegram show the picture under shared links.
+The site lives at https://wencore.online. Add the domain to the same Cloudflare account, then connect it to the Worker in Settings, Domains & Routes. The address is written in the `og:` and `canonical` lines of `public/index.html`; change it there if the domain ever changes.
 
 ## Art
 
